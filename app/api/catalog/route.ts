@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { mockService } from "@/lib/mock-service";
 import { privateHeaders, requestHasSiteAccess } from "@/lib/site-access";
-import { configurations, climates } from "@/lib/store";
+import { configurations, climates } from "@/lib/commerce";
 import { mockError, noStore } from "@/lib/store-server";
 
 export async function GET(request: NextRequest) {

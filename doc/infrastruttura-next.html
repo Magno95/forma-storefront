@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guida interattiva al ciclo di un'app Next.js, dal build al browser, con tracce animate e un laboratorio sul compute Vercel.">
+<title>Dentro Next.js · Atlante dello stack</title>
+<style>
+:root{color-scheme:light;--paper:#f7f8f5;--ink:#192b2a;--muted:#485d59;--line:#cbd4cd;--accent:#146951;--wash:#e6f2e9;--dark:#102c28;--mint:#adf7bd;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:1.045rem/1.62 var(--sans)}a{color:var(--accent);text-underline-offset:.2em}button,select,input{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:.5rem .85rem;font-weight:650}button:disabled{opacity:.45;cursor:default}button:hover:enabled{border-color:var(--accent)}:focus-visible{outline:3px solid #d47812;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;text-wrap:balance}h2{font-size:clamp(1.9rem,3.4vw,3.05rem);letter-spacing:-.052em}h3{font-size:1.24rem;letter-spacing:-.025em}p+p{margin-top:.8rem}code,pre,.mono,.eyebrow{font-family:var(--mono)}code{font-size:.88em;overflow-wrap:anywhere}p code,li code,td code,details code{background:#e8ede8;border-radius:3px;padding:.08em .21em}.frame{max-width:1360px;margin:auto;padding-inline:clamp(1rem,4.8vw,4.5rem)}.mast{border-bottom:1px solid var(--line)}.mast .frame{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:inline-flex;align-items:center;gap:.7rem;font-weight:750;color:var(--ink);text-decoration:none;letter-spacing:-.04em}.brand svg{width:30px}.mast nav{display:flex;gap:1.5rem}.mast nav a{font-size:.92rem;color:var(--muted);text-decoration:none}.mast a:hover,.index a:hover{text-decoration:underline}.eyebrow{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:650;color:var(--accent)}.intro{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);align-items:center;gap:clamp(1.6rem,4vw,4.5rem);padding-block:clamp(2.3rem,5vw,5.5rem)}h1{font-size:clamp(4rem,6.4vw,6.5rem);letter-spacing:-.08em;line-height:.94;margin:1.2rem 0 1.45rem}h1 span{display:block;color:var(--accent)}.lead{font-size:clamp(1.08rem,1.55vw,1.3rem);line-height:1.48;max-width:37ch;color:var(--muted)}.hero-links{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-top:1.8rem}.cta{display:inline-flex;border-radius:6px;background:var(--ink);color:white;padding:.63rem 1rem;text-decoration:none;font-weight:650;font-size:.96rem}.hero-links>a+a{font-size:.98rem}.meta{margin-top:2rem;font: .8rem/1.5 var(--mono);color:var(--muted)}
+.sim{background:var(--dark);color:#f5fff7;border:1px solid #25483e;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px #133d2810}.sim-head,.controls,.trace{padding:1rem 1.2rem}.sim-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;border-bottom:1px solid #38564e}.sim-head h2,.sim-head h3{font:600 .84rem var(--mono);color:#e1f6e9;letter-spacing:0}.sim select{max-width:60%;font:.89rem var(--sans);padding:.4rem .6rem;border-radius:4px;border:1px solid #648678;background:#1a3831;color:white;color-scheme:dark}.stage{background-color:#12322c;background-image:radial-gradient(#446057 1px,transparent 1px);background-size:16px 16px;padding:.5rem .8rem}.stage svg{display:block;width:100%;height:auto;max-height:267px}.wire{fill:none;stroke:#78978b;stroke-width:2;stroke-dasharray:4 5}.wire.passed{stroke:var(--mint);stroke-dasharray:none}.node rect{fill:#153a32;stroke:#608274;stroke-width:1.5}.node .name{fill:#e5f2e9;font:600 16px var(--sans)}.node .sub{fill:#bdd1c5;font:12px var(--mono)}.node.active rect{fill:var(--mint);stroke:var(--mint)}.node.active text{fill:#103a26}.packet{fill:#f9dd90;stroke:#15382f;stroke-width:2}.trace{min-height:7.2rem;border-top:1px solid #38564e}.trace b{font-size:1.06rem}.trace p{color:#d0e0d6;font-size:.96rem;line-height:1.45;margin-top:.25rem}.controls{padding-top:0;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}.sim button{background:#25453b;border:1px solid #608275;color:white;font-size:.86rem}.sim .play{background:var(--mint);border-color:var(--mint);color:#113a25}.count{margin-left:auto;font: .78rem var(--mono);color:var(--mint)}
+.reader{display:grid;grid-template-columns:minmax(155px,215px) minmax(0,820px);gap:clamp(2rem,6vw,6rem);justify-content:space-between;border-top:1px solid var(--line);padding-bottom:4rem}.index{position:sticky;top:1.5rem;align-self:start;padding-block:2.25rem}.index nav{display:grid;gap:.18rem;margin-top:.8rem}.index a{text-decoration:none;color:var(--muted);font-size:.94rem;padding:.28rem .68rem;border-left:2px solid var(--line)}.index a[aria-current]{color:var(--accent);border-color:var(--accent);font-weight:700}.chapter{padding-block:clamp(2.2rem,4vw,4rem);border-bottom:1px solid var(--line)}.chapter>.eyebrow{margin-bottom:.65rem}.chapter h2{margin-bottom:1rem}.chapter h3{margin:1.65rem 0 .65rem}.chapter li+li{margin-top:.5rem}.chapter ul,.chapter ol{padding-left:1.35rem}.source{font-size:.85rem;line-height:1.6;margin-top:1.25rem;color:var(--muted)}.source a{margin-right:.75rem}.note{margin:1.2rem 0;background:var(--wash);border-left:3px solid var(--accent);padding:1rem 1.2rem}.note strong{color:var(--accent)}.chapter .sim{margin-top:1.3rem}.chapter .sim h3{margin:0}.tablebox{overflow-x:auto;margin:1.2rem 0}table{border-collapse:collapse;width:100%;text-align:left;font-size:.97rem}th,td{border-bottom:1px solid var(--line);padding:.75rem .6rem;vertical-align:top}thead th{background:#e9eeea;font:600 .85rem var(--mono)}tbody th{min-width:6rem}.model{border:1px solid var(--line);border-radius:10px;background:white;margin:1.4rem 0;padding:clamp(1rem,3vw,1.6rem)}.model h3{margin:0}.inputs,.outputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.inputs{margin:1rem 0}.inputs label{font-size:.9rem;color:var(--muted);font-weight:600}.inputs input,.inputs select{display:block;margin-top:.25rem;border:1px solid #a4b4ab;border-radius:5px;padding:.5rem;width:100%;background:white;color:var(--ink)}.outputs{background:var(--dark);color:white;border-radius:7px;padding:1rem}.outputs small{display:block;color:#cbe2d3}.outputs b{color:var(--mint);font:600 clamp(1.05rem,2.4vw,1.65rem) var(--mono)}.equation{margin-top:.8rem;font: .89rem/1.6 var(--mono);overflow-wrap:anywhere}.model .detail{margin:.8rem 0 0;color:var(--muted);font-size:.94rem}pre{background:#172e29;color:#daf7e1;overflow:auto;border-radius:7px;padding:1rem;line-height:1.55;font-size:.95rem}details{border-bottom:1px solid var(--line);padding:.85rem 0}summary{font-weight:650;cursor:pointer}details p{padding:.6rem 0 .2rem}.back{margin-top:1.5rem;display:inline-block}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:9;background:white;padding:.5rem}
+@media(max-width:900px){.intro{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.5rem}.reader{grid-template-columns:150px minmax(0,1fr);gap:2rem}.trace{min-height:9rem}}
+@media(max-width:720px){.intro,.reader{grid-template-columns:minmax(0,1fr)}.intro{gap:1.8rem}.mast nav a:first-child{display:none}.mast nav{gap:.9rem}.brand{font-size:1rem}.index{position:static;padding:1.4rem 0 0}.index nav{display:flex;flex-wrap:wrap;gap:.25rem .7rem}.index a{padding:.1rem .35rem}.reader{gap:0}.trace{min-height:7.3rem}.meta{margin-top:1rem}h1 span{display:inline}.lead{max-width:45ch}.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.sim-head,.trace,.controls{padding-inline:.8rem}.stage{padding:.2rem}.outputs{gap:.45rem;padding:.7rem}.mast .frame{min-height:56px}.hero-links{margin-top:1rem}}
+@media(max-width:420px){.mast nav a[href="#compute"]{display:none}.sim-head{flex-wrap:wrap}.sim select{max-width:100%}.count{font-size:.7rem}.controls{gap:.3rem}.controls button{padding:.45rem .55rem}}
+@media print{.mast nav,.controls,.index,.hero-links,.back,.skip{display:none}.intro,.reader{display:block}.sim,.model{break-inside:avoid}.chapter{padding:1rem 0}.frame{padding:0}.intro{padding:1rem 0}.stage{print-color-adjust:exact}.sim{margin:1rem 0}.trace p,.trace b,.count,.sim-head h2{color:#192b2a}}
+@media(max-width:540px){.stage svg{max-height:305px}}
+</style></head>
+<body id="inizio"><a class="skip" href="#manuale">Vai alla guida</a>
+<header class="mast"><div class="frame"><a class="brand" href="#inizio"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#183d31"/><path d="m5 13 11-6 11 6-11 6zM5 17l11 6 11-6M5 21l11 6 11-6" stroke="#b2f0bd" stroke-linejoin="round" stroke-width="1.7"/></svg>Atlante dello stack</a><nav aria-label="Navigazione rapida"><a href="#manuale">Capitoli</a><a href="#compute">Compute</a><a href="colloquio-next.html">Colloquio</a></nav></div></header>
+<main class="frame"><div class="intro"><div><p class="eyebrow">Architettura web / App Router</p><h1>Dentro <span>Next.js.</span></h1><p class="lead">Segui una richiesta dal browser al backend. Scopri dove gira il codice, cosa restituisce la cache e quale lavoro misura Vercel.</p><div class="hero-links"><a class="cta" href="#manuale">Leggi la guida</a><a href="#compute">Calcola il compute</a></div><p class="meta">Next.js 15.5 · React 19 · Caso Forma</p></div>
+<div class="sim" id="requests"><div class="sim-head"><h2>Traccia della richiesta</h2><select aria-label="Scenario della richiesta"></select></div><div class="stage"></div><div class="trace" aria-live="polite" aria-atomic="true"></div><div class="controls"></div></div></div>
+<div class="reader" id="manuale"><aside class="index"><p class="eyebrow">In questa guida</p><nav aria-label="Indice dei capitoli"><a href="#deploy">Build e deploy</a><a href="#routing">Rete e middleware</a><a href="#render">Rendering e browser</a><a href="#cache">Cache e ISR</a><a href="#backend">API, stato e dati</a><a href="#compute">Compute Vercel</a><a href="#diagnosi">Diagnosi in produzione</a><a href="colloquio-next.html">Domande ed esercizi</a></nav></aside><article>
+<section class="chapter" id="deploy"><p class="eyebrow">Ciclo di rilascio</p><h2>Dal commit al primo byte</h2><p>Quando pubblichi un’app Next.js, una parte del lavoro avviene una volta per versione e una parte si ripete con il traffico. Per spiegare il backend, parti dagli artefatti prodotti dal build.</p>
+<div class="sim" id="release"><div class="sim-head"><h3>Traccia del rilascio</h3><span class="mono">next build</span></div><div class="stage"></div><div class="trace" aria-live="polite" aria-atomic="true"></div><div class="controls"></div></div>
+<h3>Che cosa esce dal build?</h3><ul><li><strong>File per il browser.</strong> CSS e chunk JavaScript con hash possono essere distribuiti dalla CDN e riutilizzati dal browser. Il confine <code>'use client'</code> determina quali dipendenze entrano nel grafo client.</li><li><strong>Pagine prerenderizzate.</strong> Per le route statiche, il build può già produrre HTML e payload React Server Components (RSC). <code>generateStaticParams</code> elenca i parametri da preparare. Una lettura di dati della richiesta può comunque rendere dinamica una route.</li><li><strong>Codice server e regole.</strong> L’adattatore Vercel prepara gli entry point per rendering dinamico, handler e rigenerazione, insieme alle regole di routing e agli eventuali middleware. Il numero di file React nel repository non permette di dedurre quante funzioni saranno invocate.</li></ul>
+<h3>Preview, produzione e rollback</h3><p>Con l’integrazione Git, un branch di lavoro può ottenere una Preview con URL e variabili propri. In produzione il dominio punta al deployment attivo. Le variabili <code>NEXT_PUBLIC_*</code> lette staticamente nel client vengono incorporate nel bundle durante il build. Le credenziali dei servizi devono restare nel codice server. Per isolare davvero una Preview, anche gli endpoint e i database configurati devono essere quelli di prova.</p><p>Un rollback può riportare il dominio al codice precedente. Le scritture già effettuate nel database sopravvivono al cambio di versione. Per esempio, aggiungere una colonna prima di usarla consente alle due versioni di convivere durante il rilascio.</p>
+<p class="note"><strong>E se ospito Next.js io?</strong> Con <code>next build</code> e <code>next start</code> un processo Node può servire le stesse route. Con più repliche occorre coordinare cache, invalidazioni e versione del build. Con un export statico distribuisci file su un web server. Per un carrello personalizzato in quel modello occorre un backend raggiungibile separatamente.</p>
+<p class="source">Approfondisci su <a href="https://vercel.com/docs/builds">Vercel Builds</a><a href="https://vercel.com/docs/instant-rollback">Instant Rollback</a><a href="https://nextjs.org/docs/app/guides/self-hosting">Self-hosting Next.js</a></p></section>
+<section class="chapter" id="routing"><p class="eyebrow">Ingresso della richiesta</p><h2>Chi decide dove andare?</h2><p>Alla prima connessione, il browser risolve il dominio via DNS e stabilisce una connessione HTTPS. Il punto di ingresso della rete Vercel riceve metodo, URL, header e cookie applicabili. La regione della funzione e quella del database possono essere geograficamente lontane da questo ingresso.</p>
+<h3>Dove si inserisce il middleware</h3><p>Nel routing Next.js 15 vengono applicati prima gli header e i redirect di <code>next.config</code>, poi il middleware che corrisponde al <code>matcher</code>. Seguono le rewrite <code>beforeFiles</code>, la ricerca di file e route statiche, le rewrite <code>afterFiles</code>, le route dinamiche e i fallback. Su Vercel il Routing Middleware precede la cache del contenuto. Una risposta HIT può quindi avere già richiesto compute per il controllo di accesso.</p>
+<div class="tablebox"><table><thead><tr><th>Decisione</th><th>Cosa osserva chi naviga</th><th>Lavoro a valle</th></tr></thead><tbody><tr><th>next()</th><td>Resta sull’URL richiesto.</td><td>Il routing continua. Cache o backend possono rispondere.</td></tr><tr><th>redirect()</th><td>Riceve un 3xx con Location.</td><td>Se segue il redirect, il browser invia una nuova richiesta.</td></tr><tr><th>rewrite()</th><td>Mantiene l’URL visibile.</td><td>La stessa richiesta viene instradata verso un’altra destinazione.</td></tr><tr><th>Risposta diretta</th><td>Riceve subito, per esempio, 401.</td><td>L’handler della risorsa protetta viene saltato.</td></tr></tbody></table></div>
+<p><strong>Nel progetto Forma</strong>, <code>middleware.ts</code> usa il matcher <code>/:path*</code>. Anche asset e API possono attraversarlo. Con il controllo attivo, una visita HTML a una pagina protetta senza accesso riceve un redirect a <code>/access</code>, mentre una chiamata API senza accesso riceve 401. La regola per <code>/</code> in <code>next.config.ts</code> può aver già mandato il browser a <code>/it</code>. Gli handler del carrello verificano l’accesso anche al loro ingresso.</p>
+<p class="note"><strong>Attenzione alla versione.</strong> In Next.js 15.5 il file si chiama <code>middleware.ts</code>, usa Edge di default e può scegliere Node.js. In Next.js 16 la convenzione diventa <code>proxy.ts</code> con export <code>proxy</code> e runtime Node.js. “Edge” può indicare la rete CDN oppure un runtime con API limitate. Specifica sempre quale dei due intendi.</p>
+<p class="source">Riferimenti <a href="https://nextjs.org/docs/15/app/api-reference/file-conventions/middleware">Middleware in v15</a><a href="https://nextjs.org/docs/app/api-reference/file-conventions/proxy">Proxy in v16</a><a href="https://vercel.com/docs/routing-middleware">Routing Middleware su Vercel</a></p></section>
+<section class="chapter" id="render"><p class="eyebrow">Dal server allo schermo</p><h2>Come diventa interattiva una pagina?</h2><p>Segui il primo caricamento di <code>/it/cart</code>. La pagina è un Server Component con <code>dynamic = "force-dynamic"</code>. Legge il cookie della richiesta con <code>await cookies()</code>, ricostruisce le righe e le passa a <code>CartCheckout</code>. Il risultato deve appartenere al visitatore che ha inviato quel cookie.</p>
+<ol><li><strong>React produce il payload RSC.</strong> Descrive il risultato dei componenti server, i riferimenti ai componenti client e le loro props serializzabili. Le funzioni e i moduli esclusivamente server restano sul backend. Qualsiasi valore passato alla UI può arrivare al visitatore.</li>
+<li><strong>Next.js prepara l’HTML iniziale.</strong> Anche un Client Component può contribuire all’anteprima HTML generata sul server. Con <code>Suspense</code> o <code>loading.tsx</code> il server può inviare una parte pronta e completare un segmento quando arrivano i dati. Il primo byte può arrivare prima della fine del lavoro server.</li>
+<li><strong>Il browser mostra e poi idrata.</strong> Può disegnare l’HTML mentre recupera CSS e JavaScript. React usa il payload per riconciliare l’albero e collega gli eventi ai componenti client. Da quel momento il selettore di quantità può aggiornare stato locale e inviare una mutazione.</li>
+<li><strong>La navigazione successiva può costare meno.</strong> Con <code>Link</code>, il router può anticipare dati col prefetch, riutilizzare segmenti in memoria e richiedere il payload RSC mancante. I layout condivisi possono restare montati. Un link HTML ordinario, come quelli nell’header di Forma, avvia invece una navigazione documento salvo intercettazioni.</li></ol>
+<p class="note"><strong>SSR e Server Components rispondono a domande diverse.</strong> SSR descrive la produzione di HTML per una richiesta. Server Component descrive dove si esegue il componente e cosa attraversa la rete. Lo stesso componente server può eseguirsi anche al build o durante una rigenerazione.</p>
+<p class="source">Riferimenti <a href="https://nextjs.org/docs/15/app/getting-started/server-and-client-components">Server e Client Components</a><a href="https://nextjs.org/docs/app/getting-started/linking-and-navigating">Navigazione e prefetch</a></p></section>
+<section class="chapter" id="cache"><p class="eyebrow">Tempo e riuso</p><h2>Che cosa significa «è in cache»?</h2><p>Immagina un catalogo pubblico con un prezzo che cambia ogni ora e un carrello privato. Puoi riutilizzare il prezzo tra visitatori e calcolare un carrello diverso per ciascuno. Per descrivere la strategia, indica <em>oggetto, posizione, chiave e scadenza</em> di ogni copia.</p>
+<div class="tablebox"><table><thead><tr><th>Livello</th><th>Che cosa riutilizza</th><th>Quando torna a lavorare</th></tr></thead><tbody>
+<tr><th>Memoizzazione React</th><td>Una lettura GET <code>fetch</code> identica durante lo stesso rendering dell’albero React.</td><td>Al prossimo render server. I Route Handler sono esterni a quell’albero.</td></tr>
+<tr><th>Data Cache</th><td>Risultati di letture server messe in cache esplicitamente, anche tra richieste.</td><td>Alla scadenza o invalidazione. In v15 puoi scegliere <code>force-cache</code> o un intervallo di revalidation.</td></tr>
+<tr><th>Full Route Cache</th><td>HTML e payload RSC di una route prerenderizzata.</td><td>Con un nuovo deploy o una rigenerazione. Una route dinamica può comunque riusare dati pubblici.</td></tr>
+<tr><th>CDN e cache ISR</th><td>La CDN serve risposte condivisibili vicino ai visitatori. Vercel conserva anche l’output ISR in uno storage durevole.</td><td>Un MISS locale può risolversi leggendo la copia durevole. Solo alcuni MISS richiedono rendering.</td></tr>
+<tr><th>Router Cache</th><td>Segmenti RSC nella memoria del browser, inclusi layout e dati prefetched.</td><td>Il router recupera i segmenti mancanti. Un refresh completo azzera questa memoria.</td></tr>
+<tr><th>Cache HTTP del browser</th><td>Risposte come un chunk JavaScript con hash, secondo gli header HTTP.</td><td>Con un URL nuovo o secondo le direttive di freschezza e validazione.</td></tr></tbody></table></div>
+<h3>ISR, raccontato con un orologio</h3><p>Supponi che alle 10:00 sia stato generato un catalogo con <code>revalidate = 60</code>. Alle 10:00:40 un visitatore riceve la copia fresca. Alle 10:04 arriva la prima visita dopo la scadenza. Può ricevere la copia precedente mentre parte una rigenerazione in background. Al successo la visita successiva trova il nuovo contenuto. Se la rigenerazione fallisce, resta disponibile l’ultima versione valida e una richiesta successiva può innescare un nuovo tentativo.</p>
+<p>Il minuto è una soglia di freschezza. Senza traffico possono passare ore prima della rigenerazione. Per un aggiornamento editoriale puoi invece invalidare un percorso con <code>revalidatePath</code> o dati contrassegnati con un tag. Per dati personali, scegli una risposta privata e decidi esplicitamente se il browser può conservarla. Un cookie dell’utente non è una chiave adatta a una cache pubblica condivisa per URL.</p>
+<p class="note"><strong>Default da dichiarare.</strong> In Next.js 15 <code>fetch</code> e i Route Handler GET hanno cambiato i default di caching rispetto alla v14. Una route prerenderizzata può comunque riutilizzare il proprio output. In v16, attivando <code>cacheComponents</code>, entrano in gioco <code>'use cache'</code>, <code>cacheLife</code> e i confini <code>Suspense</code> per le parti dinamiche. Forma usa il modello v15.</p>
+<p class="source">Riferimenti <a href="https://nextjs.org/docs/15/app/guides/caching">Cache in Next.js 15</a><a href="https://nextjs.org/docs/app/getting-started/cache-components">Cache Components</a><a href="https://vercel.com/docs/incremental-static-regeneration">ISR su Vercel</a></p></section>
+<section class="chapter" id="backend"><p class="eyebrow">Confine applicativo</p><h2>Dove vive il backend?</h2><p>Nell’App Router hai tre punti di ingresso server con scopi diversi. Una pagina server legge i dati per costruire UI. Un <strong>Route Handler</strong> in <code>app/**/route.ts</code> espone un contratto HTTP con metodo, stato, header e corpo. Una <strong>Server Action</strong> esegue una mutazione chiamabile dalla UI attraverso una richiesta POST gestita da React e Next.js. Tutte le mutazioni esposte devono verificare identità, permessi e input sul server.</p>
+<h3>Il giro completo del carrello Forma</h3><ol><li><code>features/catalog/use-product-form.ts</code> raccoglie configurazione e quantità. Il client invia JSON a <code>POST /api/cart</code>. Il browser allega il cookie applicabile anche se la pagina JavaScript non può leggerlo direttamente.</li><li><code>app/api/cart/route.ts</code> controlla l’accesso e decodifica il comando. Un input non valido riceve 400. <code>changeCart</code> applica la regola sulle quantità e può restituire un conflitto 409.</li><li>Se il servizio mock completa l’operazione, il server restituisce le righe aggiornate e <code>Set-Cookie</code>. Il browser conserva <code>forma_cart</code> con <code>HttpOnly</code>. Il successivo GET di <code>/it/cart</code> rilegge quel valore. RTK Query, separatamente, conserva nel browser letture come le configurazioni del catalogo.</li><li>Al checkout, <code>app/api/checkout/route.ts</code> valida i campi, ricalcola il totale e verifica che corrisponda a quello atteso. Salva la ricevuta nel cookie e svuota il carrello. Ritrovando la stessa ricevuta può restituirla per una richiesta ripetuta. Due richieste concorrenti possono però partire con la stessa vecchia copia dei cookie.</li></ol>
+<p class="note"><strong>Il confine dei dati nel progetto.</strong> Il checkout della vetrina usa MockService e cookie. Medusa e PostgreSQL costituiscono un backend commerce separato, avviabile in locale. Nel percorso reale descritto sopra il checkout della vetrina non scrive un ordine in PostgreSQL.</p>
+<h3>Se l’ordine deve essere durevole</h3><p>In un’integrazione con il servizio commerce, il backend Next può autenticare l’utente e chiamare un servizio dati sul server. Un Server Component può importare direttamente una funzione di lettura condivisa. Chiamare un proprio <code>/api</code> via HTTP aggiungerebbe rete, serializzazione e potenzialmente un’altra invocazione.</p><p>Nel servizio che possiede gli ordini, una transazione coordina righe e disponibilità. Una chiave di idempotenza con vincolo univoco permette di riconoscere due tentativi della stessa operazione anche da istanze diverse. Per un pagamento esterno si persiste lo stato, si riconcilia la conferma con un webhook verificato e si gestiscono i retry. Un timeout del client lascia aperta la possibilità che il servizio abbia già completato l’ordine.</p>
+<h3>Stato, istanze e connessioni</h3><p>La piattaforma può riutilizzare un’istanza calda, crearne altre sotto carico o sospenderle. Una variabile di modulo può riusare un client DB o un pool all’interno della stessa istanza. Per sessioni, ordini e lock condivisi serve uno store esterno con le garanzie richieste. Ogni istanza può aprire un proprio pool. Dimensiona i limiti rispetto al database e avvicina la regione della funzione ai dati per ridurre i round trip.</p><p>Per lavori lunghi, come notificare un magazzino dopo un ordine, salva un job durevole e fallo consumare da un worker con retry. Il processo che ha restituito la risposta HTTP può essere sospeso. Una promise lasciata in esecuzione da sola non garantisce la consegna.</p>
+<p class="source">Riferimenti <a href="https://nextjs.org/docs/app/getting-started/route-handlers">Route Handler</a><a href="https://nextjs.org/docs/app/getting-started/mutating-data">Mutazioni</a><a href="https://vercel.com/docs/fluid-compute">Concorrenza in Fluid Compute</a></p></section>
+<section class="chapter" id="compute"><p class="eyebrow">Laboratorio Vercel</p><h2>Quanto backend consuma una visita?</h2><p>Parti dalle richieste che raggiungono una funzione. Un documento, il prefetch di una route e un POST possono partire dalla stessa visita. Un HIT CDN può evitare la funzione di rendering, mentre un middleware corrispondente può essere già stato eseguito. Per Fluid Compute conta separatamente invocazioni, CPU attiva e memoria allocata.</p>
+<div class="model"><h3>Simula un carico di richieste</h3><p class="detail">Una funzione Node.js, richieste identiche in gruppi simultanei sulla stessa istanza. Ogni gruppo occupa la memoria per l’intera durata indicata. I valori sono ipotesi modificabili.</p>
+<div class="inputs"><label>Invocazioni<input id="calls" type="number" min="1" max="1000000000" step="1" value="100000"></label><label>CPU per chiamata (ms)<input id="cpu" type="number" min="0" max="3600000" step="1" value="20"></label><label>Durata del gruppo (ms)<input id="wall" type="number" min="1" max="3600000" step="1" value="500"></label><label>Memoria per istanza (GB)<input id="gb" type="number" min="0.125" max="64" step="any" value="2"></label><label>Chiamate per gruppo<select id="overlap"><option>1</option><option>2</option><option>5</option><option>10</option></select></label></div>
+<div class="outputs" aria-live="polite" aria-atomic="true"><div><small>Invocazioni</small><b id="outN">100.000</b></div><div><small>CPU · ore</small><b id="outCpu">0,5556</b></div><div><small>Memoria · GB·h</small><b id="outMem">27,7778</b></div></div><p id="math" class="equation"></p><p id="estimate" class="detail"></p></div>
+<p><strong>Invocazioni.</strong> Ogni richiesta ricevuta dalla funzione conta anche se termina con errore. Il middleware corrispondente, il rendering SSR e un successivo handler API possono generare esecuzioni distinte. Un componente React che chiama una funzione JavaScript locale durante il render resta nella stessa invocazione.</p>
+<p><strong>CPU attiva.</strong> Parsing, calcolo e serializzazione consumano tempo CPU. Durante l’attesa di una query o di una risposta HTTP il tempo di parete avanza, mentre la sola attesa non aggiunge CPU attiva. La CPU usata per eseguire la query sul database appartiene al servizio database.</p>
+<p><strong>Memoria allocata.</strong> Somma per ogni istanza i GB allocati moltiplicati per le ore in cui è occupata. Le attese I/O rientrano in questo intervallo. Due chiamate da 500 ms perfettamente sovrapposte sulla stessa istanza da 2 GB occupano insieme 1 GB·s. Su due istanze separate occupano in totale 2 GB·s. Nella realtà l’overlap si misura dai tempi effettivi di attività delle istanze.</p>
+<h3>Come arrivi alla fattura</h3><p>Moltiplica CPU·h e GB·h per le tariffe della regione, poi aggiungi il prezzo delle invocazioni. Il laboratorio usa come esempio Pro a Francoforte: 0,184 USD/CPU·h, 0,0152 USD/GB·h e 0,60 USD per milione di invocazioni. Il totale mostrato è lordo per questa singola funzione. Piano, crediti, eventuali accordi e regione determinano l’importo effettivo. Controlla se il progetto usa Fluid Compute o la tariffazione Functions legacy prima di applicare la formula.</p>
+<p>Contabilizza a parte richieste alla rete edge, trasferimento verso l’utente e dall’origine, letture/scritture ISR durevoli, trasformazioni immagini, build ed eventuali servizi DB. Per esempio, un HIT che consegna un file di grandi dimensioni può avere zero rendering e molti byte trasferiti. <strong>Come verificare:</strong> in Vercel apri Usage del team, seleziona periodo e progetto, confronta Active CPU, Provisioned Memory e Invocations. Usa Observability per attribuire il lavoro alle route e verifica le voci di rete nello stesso intervallo.</p>
+<p class="source">Tariffe e metriche <a href="https://vercel.com/docs/functions/usage-and-pricing">Fluid Compute</a><a href="https://vercel.com/docs/routing-middleware">Routing Middleware</a><a href="https://vercel.com/docs/incremental-static-regeneration/limits-and-pricing">Letture e scritture ISR</a><a href="https://vercel.com/docs/pricing/how-does-vercel-calculate-usage-of-resources">Consumo per risorsa</a></p></section>
+<section class="chapter" id="diagnosi"><p class="eyebrow">Esercizio operativo</p><h2>Una pagina lenta, tre misure</h2><p>Un visitatore segnala che il carrello impiega due secondi ad aprirsi. Registra la stessa operazione in un deployment di Preview o Production. In sviluppo compilazione su richiesta e comportamento delle cache possono alterare il risultato.</p>
+<ol><li><strong>Nel browser</strong> apri Network, conserva il log e distingui documento, RSC, chunk e chiamate API. Guarda status, redirect, dimensioni e waterfall. Un TTFB alto misura l’attesa fino al primo byte, inclusi rete e lavoro a monte. Se HTML e API arrivano presto, controlla download, idratazione e lavoro sul main thread.</li><li><strong>Sulla rete Vercel</strong> osserva <code>x-vercel-cache</code> quando presente e gli header di cache. Confronta due GET identici nello stesso contesto. HIT e MISS descrivono lo strato osservato. Per sapere se ha lavorato il database, servono le tracce a valle. Conserva l’identificativo della richiesta per correlare gli eventi disponibili.</li><li><strong>Alla funzione e ai dati</strong> filtra Runtime Logs per deployment, ora e route. Confronta durata, CPU, errori, regione e tempi delle dipendenze. Se la query dura 1,7 s e la CPU della funzione 25 ms, misura separatamente acquisizione della connessione, rete ed esecuzione SQL. Se sale la latenza al primo accesso dopo inattività, cerca anche il tempo d’inizializzazione.</li></ol>
+<p>Per una route pubblica di test, questo comando esegue un GET e mostra gli header senza stampare il corpo. Ripetilo per osservare la stessa risorsa. Su una vetrina privata una richiesta anonima misura anzitutto il controllo di accesso.</p><pre><code>curl -sS -D - -o /dev/null 'https://example.com/catalogo'</code></pre>
+<p>Se il problema colpisce solo alcuni utenti, confronta p50 e p95 per route, regione e versione. Un database saturo può rallentare anche istanze appena create dal sistema di autoscaling. Il limite pratico dello stack dipende anche dalla capacità del servizio più lento.</p><p class="source">Riferimenti <a href="https://vercel.com/docs/observability">Observability</a><a href="https://vercel.com/docs/logs/runtime">Runtime Logs</a><a href="https://vercel.com/docs/headers/response-headers">Header di risposta Vercel</a></p></section>
+<p><a class="back" id="ripasso" href="colloquio-next.html">Passa alle domande e agli esercizi da colloquio</a></p>
+
+</article></div></main>
+<script>
+// Each entry identifies a station, its input station, and the explanation for this step.
+const flows = {
+  cart: {
+    label: "Carrello privato",
+    stations: [["Browser","GET /it/cart"],["Middleware","accesso"],["Router","route dinamica"],["Funzione","render Node.js"],["Pagina RSC","lettura cookie"],["Browser","idratazione"]],
+    steps: [
+      [0,null,"Il browser richiede il carrello","Prima visita a /it/cart con accesso valido. Nella richiesta HTTPS il browser include il cookie del carrello."],
+      [1,0,"Il middleware consente il passaggio","Il matcher di Forma include questa route. La verifica avviene prima della consegna del contenuto."],
+      [2,1,"La route richiede dati personali","La pagina dichiara force-dynamic. Il router deve ottenere il risultato per questa richiesta."],
+      [3,2,"Parte il rendering server","Il runtime Node.js esegue il codice della route. L’invocazione comporta CPU attiva e memoria allocata."],
+      [4,3,"Il componente ricostruisce le righe","La pagina legge forma_cart e passa initialCart al checkout. Questo passaggio resta nella stessa invocazione."],
+      [5,4,"La risposta diventa interattiva","Il browser riceve HTML e payload RSC. Dopo il caricamento del JavaScript, React collega i controlli del checkout."]
+    ]
+  },
+  hit: {
+    label:"HIT della CDN",
+    stations:[["Browser","GET /catalogo"],["Middleware","matcher attivo"],["CDN","copia fresca"],["Browser","200 · HTML"]],
+    steps:[
+      [0,null,"Prima visita, copia già in rete","Esempio di catalogo pubblico. Il browser non ha il documento, ma il punto di presenza CDN ne conserva una copia fresca."],
+      [1,0,"Il matcher comprende il catalogo","In questo scenario una regola di routing esegue il middleware e lascia proseguire la richiesta."],
+      [2,1,"La CDN trova la risposta","La copia è condivisibile e la chiave coincide. Il rendering della pagina e la lettura del servizio dati vengono saltati."],
+      [3,2,"Il documento torna al visitatore","Per questo GET contano rete e middleware. La funzione di rendering accumula zero invocazioni. Gli asset avranno il loro percorso."]
+    ]
+  },
+  isr: {
+    label:"Rigenerazione ISR",
+    stations:[["Browser","GET pubblico"],["Rete Vercel","routing"],["Cache ISR","copia scaduta"],["Browser","copia precedente"],["Funzione","rigenerazione"],["Cache ISR","nuova copia"]],
+    steps:[
+      [0,null,"Un lettore apre il catalogo","Scenario pubblico con ISR a 60 secondi. La prima richiesta dopo la scadenza arriva quattro minuti dopo il build."],
+      [1,0,"La rete risolve la destinazione","Qui ipotizziamo una route esclusa dal matcher. Il traffico prosegue senza esecuzione del middleware."],
+      [2,1,"Esiste un risultato precedente","La cache riconosce una copia utilizzabile ma scaduta. La richiesta avvia due percorsi."],
+      [3,2,"Il lettore riceve la copia disponibile","Il browser può mostrare il vecchio catalogo subito. La rigenerazione procede in parallelo sul server."],
+      [4,2,"In background si rigenera la pagina","La funzione rilegge i dati del catalogo e produce il nuovo output. Anche questo lavoro genera compute."],
+      [5,4,"Il nuovo risultato diventa disponibile","Dopo una rigenerazione riuscita, Vercel aggiorna la copia durevole. Le richieste successive possono ricevere il catalogo aggiornato."]
+    ]
+  },
+  post: {
+    label:"Scrittura via API",
+    stations:[["Browser","POST /api/cart"],["Middleware","accesso"],["Handler","valida input"],["Dominio","changeCart"],["Risposta","Set-Cookie"],["Browser","aggiorna UI"]],
+    steps:[
+      [0,null,"Il visitatore sceglie una quantità","Il configuratore invia un comando JSON e il cookie corrente all’endpoint del carrello."],
+      [1,0,"La richiesta supera il controllo","Il middleware consente la richiesta autenticata. Un rifiuto terminerebbe il percorso prima dell’handler."],
+      [2,1,"L’handler controlla il comando","POST /api/cart verifica l’accesso e decodifica azione, variante e quantità. Un input non valido riceve HTTP 400."],
+      [3,2,"Il dominio calcola il nuovo carrello","changeCart applica le regole e MockService simula l’operazione. Un conflitto sulla quantità produce 409."],
+      [4,3,"Il server restituisce il risultato","In caso di successo risponde con JSON e Set-Cookie. La logica di dominio e la costruzione della risposta appartengono alla stessa invocazione."],
+      [5,4,"La UI mostra lo stato confermato","Il browser conserva il cookie HttpOnly. Alla successiva visita del carrello il server potrà leggerne le righe."]
+    ]
+  },
+  database: {
+    label:"Lettura dal database",
+    stations:[["Browser","GET /ordini"],["Funzione","pagina privata"],["Servizio dati","sessione e pool"],["PostgreSQL","query utente"],["Funzione","HTML e RSC"],["Browser","prima vista"]],
+    steps:[
+      [0,null,"Una cliente apre i suoi ordini","Esempio di app collegata a PostgreSQL. Gli ordini devono essere persistenti e visibili soltanto alla titolare."],
+      [1,0,"La rete inoltra la richiesta dinamica","In questo esempio il matcher esclude la route. La funzione Next legge la sessione e avvia il rendering per la cliente."],
+      [2,1,"Il servizio dati limita la lettura","Un modulo server verifica la sessione, ricava l’identità autorizzata e prende una connessione dal pool. La chiamata locale resta nella stessa funzione."],
+      [3,2,"Il database esegue la query","La query parametrizzata filtra per proprietario. Mentre il server attende i risultati, resta occupata memoria. La CPU SQL è misurata sul database."],
+      [4,3,"I dati tornano alla pagina","Il modulo rilascia la connessione e restituisce i campi necessari alla UI. Next produce il payload e l’HTML privati della cliente."],
+      [5,4,"Il browser presenta gli ordini","Il documento mostra le righe restituite e i componenti client vengono idratati. La connessione PostgreSQL appartiene al backend."]
+    ]
+  },
+  release: {
+    label:"Deploy",
+    stations:[["Git","push"],["Build","next build"],["Artefatti","bundle e regole"],["Deployment","URL univoco"],["Dominio","alias attivo"],["Visitatore","prima richiesta"]],
+    steps:[
+      [0,null,"Un commit avvia il rilascio","Con l’integrazione Git configurata, Vercel riceve il push e determina progetto, branch e ambiente."],
+      [1,0,"Un ambiente di build compila l’app","Il builder installa dal lockfile, compila i moduli e prerenderizza le route idonee con le variabili di quell’ambiente."],
+      [2,1,"L’adattatore prepara gli artefatti","Asset statici, output prerenderizzato, funzioni e regole di routing vengono preparati per la piattaforma."],
+      [3,2,"La versione ha un URL","Il deployment riuscito è consultabile al proprio URL. Una Preview può essere verificata con dati di prova."],
+      [4,3,"Il dominio seleziona la versione","Per il rilascio in produzione il dominio instrada le visite verso il deployment attivo."],
+      [5,4,"Arriva traffico alla nuova versione","La rete applica le regole di questa versione. Il tipo di route determina se servire un file o invocare codice server."]
+    ]
+  }
+};
+
+const svgNS = "http://www.w3.org/2000/svg";
+function svgElement(tag, attrs, content) {
+  const el = document.createElementNS(svgNS, tag);
+  for (const [name,value] of Object.entries(attrs)) el.setAttribute(name,value);
+  if (content !== undefined) el.textContent = content;
+  return el;
+}
+function simulation(id, names) {
+  const panel = document.getElementById(id);
+  const select = panel.querySelector("select");
+  const stage = panel.querySelector(".stage");
+  const trace = panel.querySelector(".trace");
+  const controls = panel.querySelector(".controls");
+  const compact = window.matchMedia("(max-width: 540px)");
+  const widePoints = [[90,50],[260,50],[430,50],[430,155],[260,155],[90,155]];
+  const smallPoints = [[84,43],[257,43],[257,139],[84,139],[84,235],[257,235]];
+  const pointsForLayout = () => compact.matches ? smallPoints : widePoints;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let flow, index, timer, packet, frame;
+  let nodes = [], paths = [];
+  if (select) {
+    for (const name of names) select.add(new Option(flows[name].label,name));
+    select.addEventListener("change",() => start(select.value));
+  }
+  function button(label, handler, className) {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.textContent = label;
+    el.className = className || "";
+    el.addEventListener("click",handler);
+    controls.append(el);
+    return el;
+  }
+  const play = button("Riproduci",() => {
+    if (timer) { stop(); return; }
+    if (index === flow.steps.length - 1) show(0);
+    play.textContent = "Pausa";
+    timer = setInterval(() => {
+      show(index + 1);
+      if (index === flow.steps.length - 1) stop();
+    },4200);
+  },"play");
+  const prev = button("Indietro",() => {stop(); show(index - 1);});
+  const next = button("Avanti",() => {stop(); show(index + 1);});
+  const count = document.createElement("span");
+  count.className = "count";
+  controls.append(count);
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    play.textContent = index === flow.steps.length - 1 ? "Rivedi" : "Riproduci";
+  }
+  function wirePath(a,b) {
+    const points = pointsForLayout();
+    const [x,y] = points[a], [xx,yy] = points[b];
+    if (y === yy) {
+      const dir = Math.sign(xx-x);
+      return "M"+(x+dir*69)+" "+y+" H"+(xx-dir*71);
+    }
+    if (x === xx) return "M"+x+" "+(y+29)+" V"+(yy-32);
+    return "M"+x+" "+(y+29)+" V"+((y+yy)/2)+" H"+xx+" V"+(yy-32);
+  }
+  function resizeDiagram() {
+    const svg = stage.firstElementChild;
+    const height = flow.stations.length <= 4 ? 183 : 278;
+    svg.setAttribute("viewBox",compact.matches ? "0 0 341 "+height : "0 0 520 206");
+    nodes.forEach((node,i) => node.setAttribute("transform","translate("+pointsForLayout()[i].join(" ")+")"));
+    flow.steps.forEach(([to,from],i) => { if (paths[i]) paths[i].setAttribute("d",wirePath(from,to)); });
+  }
+  function start(name) {
+    flow = flows[name];
+    index = 0;
+    stop();
+    const svg = svgElement("svg",{viewBox:"0 0 520 206",role:"img","aria-label":flow.label+" · "+flow.stations.map(s => s[0]).join(", ")});
+    const defs = svgElement("defs",{});
+    const marker = svgElement("marker",{id:id+"-tip",viewBox:"0 0 8 8",refX:7,refY:4,markerWidth:5,markerHeight:5,orient:"auto"});
+    marker.append(svgElement("path",{d:"M0 0L8 4L0 8z",fill:"#a8cdb7"}));
+    defs.append(marker); svg.append(defs);
+    paths = flow.steps.map(([to,from]) => {
+      if (from === null) return null;
+      const path = svgElement("path",{d:wirePath(from,to),class:"wire","marker-end":"url(#"+id+"-tip)"});
+      svg.append(path);
+      return path;
+    });
+    nodes = flow.stations.map(([title,sub],i) => {
+      const group = svgElement("g",{class:"node","text-anchor":"middle"});
+      group.append(svgElement("rect",{x:-68,y:-28,width:136,height:56,rx:6}),svgElement("text",{y:-2,class:"name"},title),svgElement("text",{y:16,class:"sub"},sub));
+      svg.append(group);
+      return group;
+    });
+    packet = svgElement("circle",{r:5,class:"packet",visibility:"hidden"});
+    svg.append(packet);
+    stage.replaceChildren(svg);
+    resizeDiagram();
+    show(0);
+  }
+  function show(position) {
+    index = position;
+    const [target,,title,description] = flow.steps[index];
+    nodes.forEach((node,i) => node.classList.toggle("active",i === target));
+    paths.forEach((path,i) => path?.classList.toggle("passed",i <= index));
+    cancelAnimationFrame(frame);
+    packet.setAttribute("visibility","hidden");
+    const path = paths[index];
+    if (path && !reduced.matches) {
+      const begin = performance.now(), length = path.getTotalLength();
+      function move(now) {
+        const progress = Math.min(1,(now-begin)/700);
+        const point = path.getPointAtLength(progress*length);
+        packet.setAttribute("transform","translate("+point.x+" "+point.y+")");
+        packet.setAttribute("visibility",progress < 1 ? "visible" : "hidden");
+        if (progress < 1) frame = requestAnimationFrame(move);
+      }
+      frame = requestAnimationFrame(move);
+    }
+    const heading = document.createElement("b"), body = document.createElement("p");
+    heading.textContent = title; body.textContent = description;
+    trace.replaceChildren(heading,body);
+    count.textContent = "Passo "+(index+1)+" / "+flow.steps.length;
+    prev.disabled = index === 0;
+    next.disabled = index === flow.steps.length - 1;
+    if (!timer) play.textContent = next.disabled ? "Rivedi" : "Riproduci";
+  }
+  document.addEventListener("visibilitychange",() => { if (document.hidden) stop(); });
+  compact.addEventListener("change",resizeDiagram);
+  start(names[0]);
+}
+simulation("requests",["cart","hit","isr","post","database"]);
+simulation("release",["release"]);
+
+const byId = id => document.getElementById(id);
+const numberIT = new Intl.NumberFormat("it-IT",{maximumFractionDigits:4});
+const money = new Intl.NumberFormat("it-IT",{style:"currency",currency:"USD",maximumFractionDigits:5});
+function updateModel() {
+  const inputIds = ["calls","cpu","wall","gb","overlap"];
+  const [calls,cpu,wall,gb,overlap] = inputIds.map(id => Number(byId(id).value));
+  const valid = inputIds.every(id => byId(id).value !== "" && byId(id).validity.valid);
+  const results = ["outN","outCpu","outMem"].map(byId);
+  if (!valid || cpu * Math.min(calls,overlap) > wall) {
+    results.forEach(el => el.textContent = "—");
+    byId("math").textContent = valid ? "Il modello assume un core. La durata del gruppo deve contenere la somma della CPU delle chiamate sovrapposte." : "Inserisci un valore valido in ogni campo.";
+    byId("estimate").textContent = "";
+    return;
+  }
+  const groups = Math.ceil(calls/overlap);
+  const cpuHours = calls*cpu/3600000;
+  const memoryHours = groups*wall*gb/3600000;
+  [calls,cpuHours,memoryHours].forEach((n,i) => results[i].textContent = numberIT.format(n));
+  byId("math").textContent = "CPU = "+numberIT.format(calls)+" × "+cpu+" ms ÷ 3.600.000. Memoria = "+numberIT.format(groups)+" gruppi × "+wall+" ms × "+numberIT.format(gb)+" GB ÷ 3.600.000.";
+  const cpuCost = cpuHours*.184, memCost = memoryHours*.0152, callCost = calls*.6/1000000;
+  byId("estimate").textContent = "Esempio Pro · Francoforte: CPU "+money.format(cpuCost)+", memoria "+money.format(memCost)+", invocazioni "+money.format(callCost)+". Totale lordo "+money.format(cpuCost+memCost+callCost)+".";
+}
+document.querySelector(".inputs").addEventListener("input",updateModel);
+updateModel();
+const chapters = [...document.querySelectorAll(".chapter")];
+const links = [...document.querySelectorAll(".index nav a")];
+function markChapter() {
+  let selected = chapters[0];
+  for (const chapter of chapters) {
+    if (chapter.getBoundingClientRect().top > innerHeight*.3) break;
+    selected = chapter;
+  }
+  links.forEach(link => {
+    if (link.hash === "#"+selected.id) link.setAttribute("aria-current","location");
+    else link.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("scroll",markChapter,{passive:true});
+markChapter();
+</script></body></html>

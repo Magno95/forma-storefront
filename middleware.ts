@@ -4,11 +4,16 @@ import { isSiteAccessRequired, privateHeaders, requestHasSiteAccess } from "@/li
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (pathname === "/access" || !isSiteAccessRequired()) return NextResponse.next();
+  if (pathname === "/access") return NextResponse.next();
 
-  if (await requestHasSiteAccess(request)) return NextResponse.next({ headers: privateHeaders });
+  const gated = isSiteAccessRequired();
+  if (!gated || await requestHasSiteAccess(request)) {
+    return NextResponse.next(gated ? { headers: privateHeaders } : undefined);
+  }
 
-  if (request.method === "GET" && !request.headers.has("rsc") && (pathname === "/" || pageFromPath(pathname))) {
+  // Next strips internal RSC headers before invoking middleware.
+  const wantsDocument = request.headers.get("accept")?.includes("text/html");
+  if (request.method === "GET" && wantsDocument && (pathname === "/" || pageFromPath(pathname))) {
     const login = new URL("/access", request.url);
     login.searchParams.set("next", pathname === "/" ? "/it" : pathname);
     return NextResponse.redirect(login, { headers: privateHeaders });

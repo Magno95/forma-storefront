@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Domande orali ed esercizi svolti su Next.js, backend, cache e compute Vercel per preparare un colloquio tecnico.">
+<title>Il colloquio Next.js · Atlante dello stack</title>
+<style>
+:root { color-scheme:light; --ink:#172e28; --muted:#485e55; --green:#176748; --paper:#f8f9f5; --line:#cbd5ca; --soft:#e9f2e8; --mono:"IBM Plex Mono",ui-monospace,monospace; }
+* { box-sizing:border-box }
+html { scroll-padding-top:1rem }
+body { margin:0; background:var(--paper); color:var(--ink); font:1.05rem/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+a { color:var(--green); text-underline-offset:.2em }
+a:focus-visible, summary:focus-visible { outline:3px solid #be6510; outline-offset:3px }
+.wrap { width:min(1160px,92%); margin-inline:auto }
+header { border-bottom:1px solid var(--line) }
+.bar { min-height:62px; display:flex; justify-content:space-between; align-items:center; gap:1rem }
+.brand { display:flex; align-items:center; gap:.6rem; font-weight:750; color:var(--ink); text-decoration:none }
+.brand svg { width:30px; flex:none }
+.bar>a:last-child { font-size:.93rem }
+.hero { display:grid; grid-template-columns:1.4fr 1fr; gap:clamp(2rem,6vw,6rem); padding-block:clamp(2.5rem,6vw,5.5rem); align-items:center }
+h1,h2,h3 { line-height:1.12; text-wrap:balance }
+h1 { font-size:clamp(3rem,6.7vw,6rem); letter-spacing:-.075em; margin:.75rem 0 1rem }
+h1 span { color:var(--green) }
+h2 { font-size:clamp(1.9rem,3.5vw,3rem); letter-spacing:-.052em; margin:0 0 1rem }
+h3 { margin:1.7rem 0 .6rem; font-size:1.24rem; letter-spacing:-.018em }
+p { margin:.6rem 0 }
+.label { display:block; margin:0; color:var(--green); font:650 .8rem/1.5 var(--mono); letter-spacing:.09em; text-transform:uppercase }
+.intro { font-size:1.17rem; max-width:52ch; color:var(--muted) }
+.choices { border-radius:12px; background:#15382e; padding:.25rem 1.35rem }
+.choices a { display:block; padding:1.05rem 0; color:#dff4e4; text-decoration:none }
+.choices a+a { border-top:1px solid #526e61 }
+.choices a:hover strong { text-decoration:underline }
+.choices strong { display:block; color:#b8f5c4; font-size:1.22rem }
+.choices span { font-size:.96rem }
+.content { display:grid; grid-template-columns:minmax(165px,210px) minmax(0,800px); gap:clamp(2rem,5vw,5rem); border-top:1px solid var(--line); padding-block:2.5rem 4rem }
+aside { position:sticky; align-self:start; top:1.25rem }
+aside nav { display:grid; margin:.8rem 0 1.3rem; gap:.5rem }
+aside a { font-size:.95rem }
+section+section { margin-top:3rem; border-top:1px solid var(--line); padding-top:2.5rem }
+section>.label { margin-bottom:.6rem }
+.refs { font-size:.93rem; margin-top:1rem }
+details { border-bottom:1px solid var(--line); padding:.8rem 0 }
+summary { cursor:pointer; font-weight:650 }
+summary::marker { color:var(--green) }
+summary:hover { color:var(--green) }
+details[open]>summary { color:var(--green) }
+details>p,details>ol,details>ul { margin:.7rem 0 .3rem }
+.case { margin:1.45rem 0; background:#fff; border:1px solid var(--line); border-radius:8px; padding:clamp(1rem,2.25vw,1.6rem) }
+.case h3 { margin:0 0 .65rem }
+.case details { background:var(--soft); padding:.65rem 1rem; border:0; border-radius:5px; margin-top:1rem }
+li+li { margin-top:.4rem }
+ul,ol { padding-left:1.45rem }
+code,pre { font-family:var(--mono); font-size:.92em }
+code { overflow-wrap:anywhere }
+pre { background:#17382d; color:#ebfcf0; padding:1rem; overflow:auto; border-radius:5px; line-height:1.5 }
+.skip { position:absolute; left:-9999px }
+.skip:focus { left:1rem; top:.3rem; background:white; padding:.4rem }
+footer { border-top:1px solid var(--line); padding:1.5rem 0 }
+@media(max-width:740px) { .hero,.content { grid-template-columns:minmax(0,1fr); gap:1.4rem } aside { position:static } aside nav { display:flex; flex-wrap:wrap; gap:.4rem 1rem } .content { padding-top:1.5rem } }
+</style>
+</head>
+<body>
+<a class="skip" href="#domande">Vai alle domande</a>
+<header><div class="bar wrap"><a class="brand" href="infrastruttura-next.html"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#183d31"/><path d="m5 13 11-6 11 6-11 6zM5 17l11 6 11-6M5 21l11 6 11-6" stroke="#b2f0bd" stroke-linejoin="round" stroke-width="1.7"/></svg>Atlante dello stack</a><a href="infrastruttura-next.html">Guida Next.js</a></div></header>
+<main class="wrap">
+<div class="hero"><div><p class="label">Preparazione tecnica / App Router</p><h1>Il colloquio <span>Next.js.</span></h1><p class="intro">Allenati sul percorso di una richiesta, dalla CDN fino al database. Parti da Forma e Next.js 15.5, poi prova a ragionare su carichi, costi e guasti di uno storefront in produzione.</p></div>
+<nav class="choices" aria-label="Scegli come esercitarti"><a href="#domande"><strong>Domande orali</strong><span>Rispondi a voce e confronta il ragionamento.</span></a><a href="#esercizi"><strong>Esercizi pratici</strong><span>Traccia richieste, correggi codice e calcola il compute.</span></a></nav></div>
+<div class="content"><aside><p class="label">In questa pagina</p><nav aria-label="Indice"><a href="#domande">Domande orali</a><a href="#esercizi">Esercizi pratici</a><a href="#instradamento">Routing e cache</a><a href="#handler">API e checkout</a><a href="#costo">Costi e latenza</a><a href="#esperimento">Esperimenti e rilascio</a></nav></aside>
+<div><section id="domande"><p class="label">Prova orale</p><h2>Domande da colloquio</h2><p>Per ogni domanda prova a indicare dove gira il codice, quale dato passa al livello successivo e come verificheresti la risposta.</p>
+<h3>Dal build al browser</h3>
+<details><summary>Come descriveresti l’intero stack in un minuto?</summary><p>Il build prepara asset, pagine riusabili e codice server. La richiesta arriva alla rete Vercel, passa per le regole applicabili e può terminare sulla CDN. Per una risposta dinamica una funzione esegue Next, legge i dati e restituisce HTML con payload RSC oppure una risposta HTTP dell’API. Il browser idrata le parti interattive. Un clic può avviare una nuova richiesta di lettura o scrittura. Il consumo dipende dai passaggi effettivamente eseguiti.</p></details>
+<details><summary>Qual è la differenza tra una route dinamica e un segmento [id]?</summary><p>Le parentesi quadre descrivono un parametro nell’URL. Il rendering dinamico descrive quando viene calcolata la risposta. Una pagina /prodotti/[id] può essere prerenderizzata per un elenco di ID conosciuti. Una pagina /carrello con percorso fisso può richiedere rendering per ogni visitatore.</p></details>
+<details><summary>Un componente con 'use client' gira solo nel browser?</summary><p>Il suo modulo entra nel grafo client e può usare stato ed eventi. Al primo caricamento Next può prerenderizzare il suo HTML sul server. Gli effetti React vengono eseguiti nel browser dopo il montaggio. L’accesso a window durante il render iniziale richiede quindi attenzione.</p></details>
+<details><summary>Perché vedo chiamate al server prima del clic?</summary><p>In produzione un Link può attivare il prefetch dei segmenti che serviranno alla navigazione. Il dettaglio dipende da tipo di route e configurazione. Verifica il momento della richiesta nel pannello Network e se i segmenti erano già nella Router Cache.</p></details>
+<details><summary>Cosa cambia nel vecchio Pages Router?</summary><p>In pages/, getStaticProps prepara dati al build o durante ISR, getServerSideProps si esegue per richiesta e pages/api espone endpoint. In app/, layout e page sono Server Components per default, i Route Handler espongono gli endpoint e il rendering può essere trasmesso per segmenti. Prima di spiegare una codebase identifica router e versione.</p></details>
+<h3>Backend, routing e accesso</h3>
+<details><summary>Meglio una Server Action o un Route Handler?</summary><p>Per un form strettamente integrato con la UI, una Action coordina mutazione e aggiornamento dell’interfaccia. Per un’app mobile, un webhook o un’API con metodi e status documentati, un Route Handler offre un contratto HTTP esplicito. Entrambi richiedono autorizzazione e validazione.</p></details>
+<details><summary>Qual è la differenza osservabile fra redirect e rewrite?</summary><p>Con il redirect il server restituisce un 3xx e una destinazione. Se il browser lo segue, vedo un secondo scambio HTTP e il nuovo URL. Con la rewrite cambia la destinazione interna della richiesta e l’indirizzo visibile rimane lo stesso. Per assegnare una landing localizzata sceglierei in base a quale URL l’utente deve poter copiare e condividere.</p></details>
+<details><summary>Dove controlleresti il permesso di leggere un ordine?</summary><p>Nel servizio che legge i dati verifico la sessione e vincolo la lettura al cliente autorizzato. Ogni handler o Action che espone quell’operazione deve passare da quel controllo. Il middleware può fermare presto il traffico anonimo. Una sessione valida, da sola, non dimostra che quell’ordine appartenga all’utente.</p></details>
+<details><summary>Se riavvio tutte le funzioni di Forma, dove ritrovo il carrello?</summary><p>Nel progetto la risposta di aggiunta scrive il cookie HttpOnly <code>forma_cart</code>. Alla visita successiva il browser lo invia e il server ricostruisce le righe. In un checkout con ordini durevoli conserverei gli ordini nel servizio commerce e userei la sessione per identificare il cliente. Il riuso di un’istanza calda può migliorare le prestazioni, ma non garantisce persistenza.</p></details>
+<p class="refs">Riprendi il <a href="infrastruttura-next.html#backend">percorso del carrello Forma</a> e le <a href="infrastruttura-next.html#routing">regole di routing</a>.</p>
+<h3>Cache, concorrenza e costi</h3>
+<details><summary>Un HIT significa che questa visita costa zero?</summary><p>Può saltare il rendering all’origine. Restano da considerare la richiesta edge, il trasferimento, un eventuale middleware e altre richieste della pagina. Un’immagine, il documento e il carrello sono risorse diverse.</p></details>
+<details><summary>Se raddoppia la latenza del DB, raddoppia la fattura?</summary><p>A parità di calcolo la CPU può restare quasi uguale. Una richiesta più lunga può aumentare l’intervallo di memoria occupata e la pressione sul pool. Il risultato dipende dalla sovrapposizione con altre richieste, dal numero di istanze e dai costi del database.</p></details>
+<details><summary>Se raddoppiano le visite, raddoppiano le funzioni?</summary><p>Confronta distribuzione delle route, tasso di HIT, matcher e prefetch. Una crescita sui file statici può pesare soprattutto sulla rete. Una crescita sui POST privati aumenta le invocazioni degli handler. Invocazioni e istanze hanno conteggi distinti.</p></details>
+<details><summary>Perché il limite del database emerge anche con l’autoscaling?</summary><p>Più istanze possono creare più pool e contendersi le stesse connessioni. Controlla attesa del pool, numero di connessioni e durata delle query. Avvicinare i servizi riduce i round trip. Pooling e limiti di concorrenza aiutano a restare entro la capacità misurata.</p></details>
+<details><summary>Quale lavoro resta da fare quando un rendering dinamico trova i dati in cache?</summary><p>La funzione può ancora dover leggere la sessione, comporre il risultato per l’utente e serializzare la risposta. La Data Cache può risparmiarle una chiamata al catalogo. Per verificare il beneficio confronterei il numero di query e la durata del rendering a parità di traffico e di route.</p></details>
+<p class="refs">Rivedi i <a href="infrastruttura-next.html#cache">livelli di cache</a> e il <a href="infrastruttura-next.html#compute">simulatore di compute</a>.</p></section>
+<section id="esercizi"><p class="label">Prova pratica</p><h2>Esercizi con soluzione</h2><p>Leggi la consegna e annota una previsione prima di aprire la soluzione. Nei casi di progetto possono funzionare più architetture: esplicita le ipotesi che rendono valida la tua.</p>
+
+<article class="case" id="instradamento"><h3>Traccia tre richieste nella vetrina Forma</h3>
+<p>Il controllo di accesso è attivo. Sul browser arriva un <code>GET /it/cart</code> anonimo con <code>Accept: text/html</code>. Seguono un <code>POST /api/cart</code> anonimo e, dopo l’accesso, un <code>GET /it/cart</code> autorizzato. Per ciascuna richiesta indica chi risponde, lo status atteso e se viene eseguito il codice applicativo a valle.</p>
+<details><summary>Soluzione · Traccia HTTP</summary><ol>
+<li><strong>GET anonimo.</strong> Il matcher comprende la pagina. Il middleware restituisce un redirect temporaneo (307) verso <code>/access?next=%2Fit%2Fcart</code>. La pagina carrello non viene eseguita. Se il browser segue il redirect, parte un nuovo GET verso la pagina di accesso.</li>
+<li><strong>POST anonimo.</strong> Il middleware chiude la richiesta con 401. L’handler di mutazione non viene raggiunto e il carrello rimane invariato.</li>
+<li><strong>GET autorizzato.</strong> Il middleware lascia proseguire. La pagina dinamica legge il cookie del visitatore e completa il rendering. Se tutto va a buon fine il browser riceve 200.</li></ol>
+<p><strong>Verifica.</strong> In Network conserva il log e controlla la prima risposta prima di seguire il redirect. Nei log del deployment distingui l’esecuzione del middleware da quella della pagina o dell’handler.</p></details></article>
+
+<article class="case"><h3>Predici il prezzo mostrato con ISR</h3>
+<p>Una pagina pubblica viene generata alle 10:00:00 con un prezzo di 90 € e <code>revalidate = 60</code>. Alle 10:00:30 il prezzo passa a 95 €. Arrivano lettori alle 10:00:40, 10:04:00 e 10:04:10. La rigenerazione dura due secondi e legge il prezzo aggiornato. Quale prezzo vede ciascuno? Cosa cambia se il servizio prezzi fallisce?</p>
+<details><summary>Soluzione · Cronologia e guasto</summary><ul>
+<li><strong>10:00:40 → 90 €.</strong> La copia generata alle 10:00:00 è ancora fresca.</li>
+<li><strong>10:04:00 → 90 €.</strong> È la prima visita dopo la scadenza. Riceve la copia precedente mentre parte la rigenerazione in background.</li>
+<li><strong>10:04:10 → 95 €.</strong> La nuova generazione è terminata alle 10:04:02. Assumiamo lo stesso punto di servizio e la copia aggiornata già disponibile.</li></ul>
+<p>Se la lettura fallisce durante la rigenerazione, rimane l’ultima pagina valida da 90 €. Una richiesta successiva può innescare un nuovo tentativo. Per vendere al prezzo corretto, il checkout verifica comunque il prezzo corrente sul server prima di confermare l’ordine.</p>
+<p class="refs"><a href="https://nextjs.org/docs/15/app/guides/incremental-static-regeneration">Comportamento ISR in Next.js 15</a></p></details></article>
+
+<article class="case" id="handler"><h3>Implementa un endpoint per i miei ordini</h3>
+<p>Scrivi un Route Handler GET per una pagina personale. Hai a disposizione <code>readSession()</code>, che restituisce una sessione verificata oppure <code>null</code>, e <code>listOrderSummaries(userId)</code>, che legge dal database soltanto i riepiloghi dell’utente indicato. Specifica come tratti una sessione assente, un elenco vuoto e la cache HTTP.</p>
+<details><summary>Soluzione · TypeScript per App Router</summary><pre><code>// app/api/orders/route.ts
+import { readSession, listOrderSummaries } from '@/lib/orders'
+
+export const dynamic = 'force-dynamic'
+
+export async function GET() {
+  const headers = { 'Cache-Control': 'private, no-store' }
+  const session = await readSession()
+
+  if (!session) {
+    return Response.json({ error: 'unauthorized' }, { status: 401, headers })
+  }
+
+  const orders = await listOrderSummaries(session.userId)
+  return Response.json({ orders }, { headers })
+}</code></pre>
+<p>La sessione stabilisce il proprietario della lettura. Il servizio applica il filtro nella query e restituisce solo i campi destinati alla UI. Una sessione valida senza ordini riceve 200 e <code>{"orders":[]}</code>. Gli header valgono anche per il 401.</p>
+<p><strong>Collaudo.</strong> Usa due utenti con ordini distinti e una sessione anonima. Controlla status, proprietà delle righe e header per tutte e tre le risposte. Se il database è indisponibile, rappresenta il fallimento come errore del servizio: un elenco vuoto comunicherebbe che la lettura è riuscita.</p></details></article>
+
+<article class="case"><h3>Gestisci due invii dello stesso checkout</h3>
+<p>Il cliente preme «Conferma». Il server registra l’ordine, ma il browser perde la risposta e ritenta. Le due richieste possono raggiungere istanze diverse. Disegna la sequenza che permette di restituire lo stesso ordine. Considera anche due richieste simultanee.</p>
+<details><summary>Soluzione · Idempotenza e transazione</summary><ol>
+<li>Il client genera una chiave per il tentativo di acquisto e la riutilizza su ogni retry dello stesso intento. Il backend la associa al cliente autenticato e conserva un’impronta del contenuto.</li>
+<li>Nel database imponi un vincolo univoco su cliente e chiave. In una transazione registra chiave, ordine ed esito. Se i due inserimenti arrivano insieme, il vincolo decide quale transazione può creare l’ordine.</li>
+<li>Al retry con lo stesso contenuto restituisci l’esito persistito. Se la prima richiesta è ancora in corso, attendi il completamento o restituisci uno stato consultabile. Una chiave riutilizzata con contenuto diverso produce un conflitto.</li></ol>
+<p>Se interviene un fornitore di pagamenti, usa anche la sua chiave di idempotenza e riconcilia l’esito tramite webhook. Un rollback SQL locale da solo non può annullare un addebito esterno. Nella demo Forma la ricevuta nel cookie aiuta soltanto quando il browser l’ha già ricevuta.</p></details></article>
+
+<article class="case" id="costo"><h3>Calcola il consumo di due funzioni</h3>
+<p>Arrivano 10.000 GET di documenti. Il middleware li esamina tutti e usa 2 ms di CPU ciascuno. La CDN serve 8.000 HIT. Gli altri 2.000 GET richiedono ciascuno un render da 25 ms di CPU e 500 ms di durata. Ogni istanza di rendering ha 2 GB. Calcola invocazioni, CPU e memoria di rendering, prima con richieste isolate, poi con coppie perfettamente sovrapposte sulla stessa istanza.</p>
+<details><summary>Soluzione · Calcolo con unità</summary><ol>
+<li><strong>Invocazioni.</strong> 10.000 del middleware + 2.000 della funzione di rendering = <strong>12.000</strong>. Ipotizziamo assenza di ulteriori richieste e rigenerazioni.</li>
+<li><strong>CPU.</strong> Middleware: 10.000 × 2 ms = 20 s. Rendering: 2.000 × 25 ms = 50 s. Totale 70 s, pari a <strong>0,01944 CPU·h</strong>.</li>
+<li><strong>Memoria di rendering, richieste isolate.</strong> 2.000 × 0,5 s × 2 GB = 2.000 GB·s, pari a <strong>0,55556 GB·h</strong>.</li>
+<li><strong>Memoria di rendering, richieste in coppia.</strong> Le 1.000 coppie occupano ciascuna una sola istanza per 0,5 s. 1.000 × 0,5 s × 2 GB = 1.000 GB·s, pari a <strong>0,27778 GB·h</strong>. Invocazioni e CPU restano uguali nelle ipotesi date.</li></ol>
+<p><strong>Quale dato manca?</strong> Per calcolare la memoria del middleware servono la memoria allocata e gli intervalli di attività delle sue istanze. Per passare ai dollari servono inoltre piano e tariffe regionali. Trasferimento e richieste alla rete edge sono voci distinte.</p>
+<p class="refs"><a href="infrastruttura-next.html#compute">Ripeti il calcolo di rendering nel simulatore</a> · <a href="https://vercel.com/docs/functions/usage-and-pricing">Metriche Fluid Compute</a></p></details></article>
+
+<article class="case"><h3>Localizza 1,8 secondi di latenza</h3>
+<p>Una traccia di un singolo GET mostra un TTFB di 1.800 ms. La funzione impiega 1.650 ms, inclusi 1.200 ms in attesa di una connessione e 250 ms per la query. Usa 35 ms di CPU. I tempi di attesa e query sono consecutivi. Quale ipotesi testeresti per prima? Che misura ti farebbe cambiare idea?</p>
+<details><summary>Soluzione · Diagnosi e prova</summary><p>L’attesa della connessione rappresenta circa il 73% del tempo della funzione (1.200 ÷ 1.650). Controllerei connessioni occupate, tempo di acquisizione e durata delle transazioni durante il picco. I 35 ms di CPU sono una misura di lavoro e possono cadere negli intervalli già misurati. Sommarli alla durata della funzione conterebbe due volte parte del tempo.</p>
+<p>Se il database è al limite globale, aumentare ogni pool potrebbe aggravare la contesa. Proverei un cambiamento alla volta su un carico rappresentativo e confronterei p95 dell’acquisizione, TTFB e tasso di errori. Se l’attesa del pool sparisse ma il TTFB rimanesse alto, seguirei la nuova traccia misurando query, rete e rendering.</p></details></article>
+
+<article class="case" id="esperimento"><h3>Progetta un test A/B su una landing in cache</h3>
+<p>La landing italiana ha due varianti pubbliche. Vuoi assegnarle in modo stabile, mantenere la pagina veloce e misurare gli acquisti. Disegna il percorso di due visitatori assegnati a varianti diverse e definisci quando contare l’esposizione.</p>
+<details><summary>Una soluzione · Consegna delle varianti e misura</summary><ol>
+<li>Limita il matcher alla landing interessata. Leggi l’assegnazione persistita secondo le regole di consenso del progetto. Per una nuova assegnazione scegli il gruppo una volta e conserva il risultato per le visite successive ammesse.</li>
+<li>Instrada internamente verso due destinazioni pubbliche prerenderizzate, per esempio <code>/it/landing-a</code> e <code>/it/landing-b</code>. Configura il riuso del contenuto per lingua e variante. Mantieni individuale il cookie di assegnazione e verifica che una risposta condivisa non ne distribuisca il valore ad altri utenti.</li>
+<li>Con il tracciamento consentito, registra l’esposizione quando la variante viene mostrata. Un prefetch può arrivare prima di qualsiasi visualizzazione. Registra l’acquisto confermato con un identificativo ordine deduplicabile e conserva il gruppo per l’attribuzione.</li></ol>
+<p><strong>Collaudo.</strong> Usa due profili con gruppi distinti. Verifica variante, lingua e stabilità al reload anche dopo aver scaldato la cache dell’altro gruppo. Esegui un prefetch senza visita, poi un acquisto con retry: ti aspetti zero esposizioni dal solo prefetch e un acquisto per quell’ordine.</p></details></article>
+
+<article class="case"><h3>Rendi reversibile un deploy con migrazione dati</h3>
+<p>Oggi il backend legge e scrive <code>total_cents</code>. La nuova versione vuole usare <code>amount_cents</code> con lo stesso significato. Durante il rilascio convivono due versioni e vuoi poter ripristinare la precedente. In quale ordine cambieresti schema e applicazione?</p>
+<details><summary>Una soluzione · Rilascio in più fasi</summary><ol>
+<li>Aggiungi la nuova colonna mantenendo quella precedente. Distribuisci una versione che continua a leggere la vecchia e aggiorna entrambe nella stessa transazione. Finché esistono vecchi writer, la vecchia colonna rimane la fonte autorevole.</li>
+<li>Una volta ritirati i writer precedenti, riallinea i record esistenti con un backfill ripetibile che rispetti gli aggiornamenti concorrenti. Verifica importi e valori mancanti prima di spostare le letture sulla nuova colonna.</li>
+<li>Mantieni temporaneamente la doppia scrittura. Se ripristini una versione che scrive solo la vecchia colonna, ripeti la riconciliazione prima del successivo passaggio. Elimina la vecchia colonna dopo la finestra di rollback e dopo aver controllato tutti i consumer.</li></ol>
+<p>Il cambio di deployment riporta in servizio una versione del codice. Il database conserva gli ordini e le modifiche già confermate, quindi la compatibilità tra versioni va verificata anche su scritture avvenute durante il rilascio.</p></details></article>
+</section>
+</div></div></main><footer><div class="wrap"><a href="infrastruttura-next.html">Torna alla guida e agli schemi animati</a></div></footer>
+</body></html>

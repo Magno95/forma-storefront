@@ -8,24 +8,33 @@
   },
   "scripts": {
     "dev": "next dev",
+    "ops": "node --env-file-if-exists=.env.local operations/cli.mjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "playwright test"
+    "test": "pnpm test:unit && pnpm test:e2e",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@amplitude/analytics-browser": "^2.49.4",
+    "@reduxjs/toolkit": "^2",
     "next": "15.5.29",
+    "pg": "8.23.1",
     "react": "~19.1.0",
     "react-dom": "~19.1.0",
+    "react-redux": "^9",
     "web-vitals": "^5.1.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.52.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^22.0.0",
+    "@types/pg": "8.15.6",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "tailwindcss": "^4.3.3",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "vitest": "^3"
   }
 }

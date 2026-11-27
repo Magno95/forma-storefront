@@ -1,5 +1,5 @@
 import type { NextResponse } from "next/server";
-import { climates, configurations, countries, lineKey, maxQuantity, paymentMethods, type Line, type Receipt } from "./store";
+import { climates, configurations, countries, lineKey, maxQuantity, paymentMethods, type Line, type Receipt } from "./commerce";
 import { MockServiceUnavailable } from "./mock-service";
 
 export const cartCookie = "forma_cart";

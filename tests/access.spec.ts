@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { testAccessKey } from "./access-fixture";
 
 test("blocks anonymous requests, forged cookies, API routes and product images", async ({ request }) => {
-  const response = await request.get("/it/pod", { maxRedirects: 0 });
+  const response = await request.get("/it/pod", { maxRedirects: 0, headers: { Accept: "text/html" } });
   expect(response.status()).toBe(307);
   expect(response.headers().location).toContain("/access?next=%2Fit%2Fpod");
   expect(response.headers()["cache-control"]).toContain("no-store");

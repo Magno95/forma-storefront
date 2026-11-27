@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import { CartCheckout } from "@/components/cart-checkout";
+import { CartCheckout } from "@/features/checkout/cart-checkout";
 import { copy } from "@/lib/copy";
 import { isLocale } from "@/lib/model";
 import { storeMetadata } from "@/lib/seo";
@@ -23,14 +23,16 @@ export default async function Cart({ params }: Props) {
   const labels = copy[locale];
 
   return (
-    <section className="light-panel">
-      <div className="shell content-pad">
-        <h1 className="page-heading">{labels.cart}</h1>
+    <section className="light-panel cart-page">
+      <div className="shell checkout-shell">
+        <h1 className="cart-heading" id="cart-heading">{labels.cart}</h1>
         <CartCheckout initialCart={cart} locale={locale} labels={{
           product: labels.product, double: labels.double, queen: labels.queen, king: labels.king, cool: labels.cool,
           balanced: labels.balanced, warm: labels.warm, emptyCart: labels.emptyCart, shop: labels.shop, summary: labels.summary,
           subtotal: labels.subtotal, shipping: labels.shipping, total: labels.total, quantity: labels.quantity,
-          remove: labels.remove, updating: labels.updating, checkout: labels.checkout, checkoutDescription: labels.checkoutDescription,
+          remove: labels.remove, updating: labels.updating, checkoutDescription: labels.checkoutDescription,
+          contacts: labels.contacts, shippingAddress: labels.shippingAddress, deliveryMethod: labels.deliveryMethod,
+          standardDelivery: labels.standardDelivery, orPayment: labels.orPayment,
           name: labels.name, email: labels.email, address: labels.address, city: labels.city, postalCode: labels.postalCode,
           country: labels.country, countryPrompt: labels.countryPrompt, IT: labels.IT, FR: labels.FR, DE: labels.DE,
           ES: labels.ES, NL: labels.NL, payment: labels.payment, demoCard: labels.demoCard, applePay: labels.applePay,

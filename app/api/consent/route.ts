@@ -1,3 +1,4 @@
+import { amplitudeApiKey, amplitudeConsentCookie } from "@/lib/amplitude-config";
 import { NextRequest, NextResponse } from "next/server";
 import { consentCookie, consentMaxAge } from "@/lib/model";
 import { readJson } from "@/lib/request";
@@ -22,10 +23,15 @@ export async function POST(request: NextRequest) {
   };
 
   response.cookies.set(consentCookie, choice, cookieOptions);
-  if (request.cookies.has("forma_visitor")) {
-    response.cookies.set("forma_visitor", "", { ...cookieOptions, maxAge: 0, httpOnly: true });
+  if (amplitudeApiKey) {
+    response.cookies.set(amplitudeConsentCookie, choice === "granted" ? choice : "", {
+      ...cookieOptions,
+      maxAge: choice === "granted" ? consentMaxAge : 0,
+    });
   }
-
+  for (const retired of ["forma_visitor", "forma_campaign_visitor"]) {
+    if (request.cookies.has(retired)) response.cookies.set(retired, "", { ...cookieOptions, maxAge: 0, httpOnly: true });
+  }
   if (choice === "denied") {
     // The demo Google tag is configured with cookie_domain=none (host-only).
     for (const { name } of request.cookies.getAll()) {

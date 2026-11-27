@@ -1,0 +1,155 @@
+@font-face {
+  font-family: Oswald;
+  src: url("./oswald-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.eight-home {
+  --header-spacer-height: 0px;
+  --home-promo-height: 42px;
+  --home-navigation-height: 54px;
+  --neue-montreal: "NeueMontreal", "NeueMontreal Fallback";
+  --plex-mono: "IBM Plex Mono", "IBM Plex Mono Fallback";
+  font-family: var(--neue-montreal), sans-serif;
+  font-size: 17px;
+  color-scheme: light;
+  color: #151514;
+  background: white;
+}
+.home-navigation #promo_bar { height: var(--home-promo-height); }
+.home-navigation[data-promo-collapsed="true"] {
+  --promo-bar-translate: calc(0px - var(--home-promo-height));
+}
+.eight-home :is(#main, #reviews, #footer) {
+  scroll-margin-top: var(--home-navigation-height);
+}
+@media (min-width: 1024px) {
+  .eight-home { --home-navigation-height: 70px; }
+  .home-navigation .home-navigation-desktop-bar {
+    color: #fff;
+    transition-property: border-radius, margin-top, background-color, width, max-width, color;
+  }
+  .home-navigation .home-navigation-logo { filter: none; }
+  .home-navigation .home-navigation-cta {
+    border-radius: .5rem;
+    background-color: #fff;
+    color: #000;
+    transition: background-color .3s ease-in-out, color .3s ease-in-out;
+  }
+  .home-navigation .home-navigation-cta:is(:hover, :focus-visible) { background-color: #ebebeb; }
+  .home-navigation[data-scrolled="true"] .home-navigation-desktop-bar {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 0;
+    border-radius: 0;
+    background-color: #fff;
+    color: #000;
+  }
+  .home-navigation[data-scrolled="true"] .home-navigation-logo { filter: invert(1); }
+  .home-navigation[data-scrolled="true"] .home-navigation-cta { background-color: #000; color: #fff; }
+  .home-navigation[data-scrolled="true"] .home-navigation-cta:is(:hover, :focus-visible) { background-color: #171920; }
+}
+.eight-home main :is(h1, h2),
+.eight-home [data-home-section=lifestyle] h3 { font-weight: 500 !important; }
+.eight-home [data-home-section=closing] h2:not(:has([data-member-closing])) {
+  line-height: 1.15 !important;
+  letter-spacing: normal !important;
+}
+.eight-home a:hover { text-decoration: none; }
+.eight-home [hidden] { display: none !important; }
+.eight-home .pod-toggle {
+  position: absolute;
+  z-index: 31;
+  top: .5rem;
+  right: .5rem;
+  cursor: pointer;
+  color: white;
+  background: #0006;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 26px;
+}
+.eight-home .pod-toggle[aria-expanded=true] { transform: rotate(45deg); }
+.eight-home [data-pod-card] { transition: flex-grow .6s; }
+.eight-home [data-pod-card] [aria-hidden=false] span,
+.eight-home [role=tabpanel][aria-hidden=false] span { opacity: 1 !important; top: 0 !important; }
+.eight-home [data-home-section=features] [role=tab] { color: #151514; opacity: .35; border-color: transparent; }
+.eight-home [data-home-section=features] [role=tab][aria-selected=true] { opacity: 1; border-color: currentColor; }
+.eight-home [data-home-section=lifestyle] [role=tab] { background: white; color: black; border-color: #0002; }
+.eight-home [data-home-section=lifestyle] [role=tab][aria-selected=true] { background: black; color: white; }
+.eight-home .home-menu {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 24px 32px 32px;
+  width: min(90vw, 440px);
+  border-radius: 16px;
+  background: #141414;
+  color: white;
+}
+.home-menu::backdrop { background: #0009; }
+.home-menu form { display: flex; justify-content: end; }
+.home-menu form button { font-size: 32px; cursor: pointer; }
+.home-menu nav { display: grid; gap: 18px; font-size: 20px; }
+.eight-home [data-home-section=night] .overflow-x-auto { scroll-snap-type: x mandatory; }
+.eight-home [data-moment] { scroll-snap-align: center; }
+.eight-home [data-home-section=reviews] .will-change-transform,
+.eight-home [data-home-section=athletes] .will-change-transform { animation: home-marquee 85s linear infinite; }
+.home-review-window { width: 100%; }
+@media (min-width: 1024px) {
+  .home-review-window {
+    width: 1600px;
+    flex-shrink: 0;
+    mask-image: linear-gradient(to right, transparent 0, #000 96px, #000 calc(100% - 96px), transparent 100%);
+  }
+}
+.eight-home .will-change-transform:focus-within,
+.eight-home .will-change-transform:hover { animation-play-state: paused; }
+@keyframes home-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .eight-home *, .eight-home *::before, .eight-home *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+}
+@media (max-width: 600px) {
+  .eight-home #promo_bar .PromoBar_promo_text__BLLJ2 { font-size: clamp(9px, 2.65vw, 12px); letter-spacing: .04em; }
+}
+.eight-home [data-pod-card] h3 { max-width: 100%; }
+.eight-home [data-pod-card]:has([aria-expanded=false]) .pod-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.eight-home .home-offer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(100vw, 1100px);
+  max-width: 100vw;
+  max-height: 100dvh;
+  padding: 0;
+  color: #151514;
+  background: white;
+  border: 0;
+}
+.home-offer::backdrop { background: rgb(0 0 0 / 55%); }
+.home-offer-layout { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: min(760px, 88dvh); }
+.home-offer-layout picture img { height: 100%; width: 100%; object-fit: cover; }
+.home-offer-layout form { position: absolute; top: 12px; right: 20px; }
+.home-offer-layout form button { font-size: 34px; cursor: pointer; }
+.home-offer-copy { align-self: center; text-align: center; padding: 36px; }
+.home-offer-copy h2 { font-size: clamp(32px, 3.5vw, 52px); line-height: 1.08; margin: 0 auto 14px; text-wrap: balance; }
+.home-offer-copy p { margin: 0 0 14px; }
+.home-offer-copy .offer-question { border-top: 1px solid #ddd; padding-top: 16px; color: #585858; }
+.home-offer-copy .offer-answer, .home-offer-copy .offer-submit {
+  display: block; width: 100%; padding: 9px; margin: 6px 0; border-radius: 5px; background: #eadecF; cursor: pointer;
+}
+.home-offer-copy .offer-skip { text-decoration: underline; font-size: 12px; margin-top: 14px; cursor: pointer; }
+@media (max-width: 767px) {
+  .eight-home .home-offer { height: 100dvh; }
+  .home-offer-layout { display: block; }
+  .home-offer-layout picture { display: block; height: min(29dvh, 320px); }
+  .home-offer-layout form button { color: white; }
+  .home-offer-copy { padding: 24px 20px; }
+}
