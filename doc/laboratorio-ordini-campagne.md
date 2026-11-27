@@ -2,6 +2,8 @@
 
 > L’esperimento sulla CTA è stato ritirato. Le istruzioni sulla campagna descrivono la precedente versione della vetrina. Il recupero degli ordini resta disponibile.
 
+Per lo stato attuale del codice e il confronto fra le architetture, vedi [A/B testing nella vetrina Forma](ab-testing.md).
+
 Parti dalla home, mostra una variante della CTA e registra un pagamento demo. Interrompi la conferma dell’ordine, rispondi al cliente usando il riferimento del pagamento e controlla quando l’acquisto entra nel report della campagna.
 
 ## Avvio locale
